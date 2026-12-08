@@ -1,0 +1,387 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --fondo: #0b1120;
+    --dorado: #c9a76a;
+    --papel: #f0e5d2;
+    --tinta: #45372d;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% 45%,
+        #27344e 0%,
+        #121d32 45%,
+        #080d18 100%);
+
+    color: #f5e9d5;
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+}
+
+.escenario {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.pantalla {
+    display: none;
+    width: 100%;
+    max-width: 700px;
+    text-align: center;
+}
+
+.pantalla.activa {
+    display: block;
+    animation: aparecer 1.2s ease both;
+}
+
+.subtitulo {
+    color: var(--dorado);
+    font-family: 'Playfair Display', serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 35px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: clamp(30px, 6vw, 54px);
+    line-height: 1.4;
+}
+
+.indicacion {
+    color: #c3bdba;
+    font-size: 19px;
+    margin-top: 25px;
+}
+
+.boton {
+    margin-top: 40px;
+    padding: 13px 30px;
+    background: transparent;
+    border: 1px solid var(--dorado);
+    color: #e9d5ae;
+    font-family: inherit;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.boton:hover {
+    background: var(--dorado);
+    color: var(--fondo);
+    box-shadow: 0 0 25px #c9a76a55;
+}
+
+.boton:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 5px;
+}
+
+/* estrellas */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, #fff9, transparent),
+        radial-gradient(2px 2px at 70% 60%, #fff8, transparent),
+        radial-gradient(1px 1px at 40% 80%, #fff9, transparent),
+        radial-gradient(2px 2px at 85% 20%, #fff8, transparent);
+
+    background-size: 250px 250px;
+    animation: brillar 5s infinite alternate;
+}
+
+.particulas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.particula {
+    position: absolute;
+    bottom: -20px;
+    color: #e3c58e;
+    opacity: 0;
+    animation: flotar 9s linear forwards;
+}
+
+/* sobre */
+
+.sobre-contenedor {
+    display: flex;
+    justify-content: center;
+    margin: 75px auto 20px;
+    cursor: pointer;
+    perspective: 1000px;
+}
+
+.sobre {
+    position: relative;
+    width: 270px;
+    height: 180px;
+    background: #b58d62;
+    box-shadow: 0 20px 70px #0009;
+}
+
+.papel {
+    position: absolute;
+    width: 88%;
+    height: 90%;
+    left: 6%;
+    bottom: 5%;
+    background: var(--papel);
+    color: var(--tinta);
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 20px;
+    transition: transform 1.2s ease;
+}
+
+.cuerpo-sobre {
+    position: absolute;
+    inset: 0;
+    background: #b58d62;
+    clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+    z-index: 2;
+}
+
+.tapa {
+    position: absolute;
+    inset: 0;
+    background: #d4b48a;
+    clip-path: polygon(0 0, 100% 0, 50% 60%);
+    transform-origin: top;
+    transition: transform 1s ease;
+    z-index: 4;
+}
+
+.sello {
+    position: absolute;
+    top: 43%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #762e3b;
+    display: grid;
+    place-items: center;
+    color: #f4d9b5;
+    font-size: 21px;
+    z-index: 5;
+    transition: opacity 0.4s;
+}
+
+.sobre.abierto .tapa {
+    transform: rotateX(180deg);
+}
+
+.sobre.abierto .papel {
+    transform: translateY(-115px);
+    z-index: 3;
+}
+
+.sobre.abierto .sello {
+    opacity: 0;
+}
+
+/* carta */
+
+.hoja {
+    background: var(--papel);
+    color: var(--tinta);
+    padding: clamp(25px, 6vw, 55px);
+    max-width: 570px;
+    margin: auto;
+    box-shadow: 0 15px 80px #0008;
+    text-align: left;
+    position: relative;
+}
+
+.decoracion {
+    text-align: center;
+    color: #a17e50;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.fecha {
+    color: #a17e50;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+.hoja h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 400;
+    margin: 30px 0;
+    text-align: center;
+}
+
+.contenido-carta {
+    font-size: 21px;
+    line-height: 1.8;
+}
+
+.contenido-carta p {
+    margin-bottom: 20px;
+}
+
+.firma {
+    margin-top: 35px;
+    font-size: 20px;
+}
+
+.firma-nombre {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 23px;
+    margin-top: 8px;
+}
+
+.firma-oculta {
+    display: none;
+}
+
+.firma-oculta.visible {
+    display: block;
+    animation: aparecer 1s ease;
+}
+
+.boton-carta {
+    display: block;
+    margin: 35px auto 0;
+    color: #76583a;
+    border-color: #a17e50;
+}
+
+.boton-carta:hover {
+    background: #a17e50;
+    color: white;
+}
+
+.oculto {
+    display: none;
+}
+
+.boton-carta:not(.oculto) {
+    display: block;
+}
+
+/* final */
+
+.corazon {
+    display: block;
+    font-size: 55px;
+    color: #d9a6a6;
+    animation: latido 1.5s infinite;
+    margin-bottom: 25px;
+}
+
+.mensaje-final p {
+    font-size: 21px;
+    margin-top: 20px;
+    color: #d9d1c9;
+    line-height: 1.6;
+}
+
+.mensaje-final .subtitulo {
+    font-size: 11px;
+}
+
+.firma-final {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--dorado) !important;
+}
+
+/* animaciones */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes brillar {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+}
+
+@keyframes latido {
+    50% { transform: scale(1.2); }
+}
+
+@keyframes flotar {
+    0% {
+        opacity: 0;
+        transform: translateY(0) rotate(0deg);
+    }
+
+    15% {
+        opacity: 0.8;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-110vh) rotate(180deg);
+    }
+}
+
+/* celular */
+
+@media (max-width: 480px) {
+    .sobre {
+        width: 230px;
+        height: 150px;
+    }
+
+    .contenido-carta {
+        font-size: 19px;
+        line-height: 1.7;
+    }
+
+    .hoja h2 {
+        font-size: 32px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

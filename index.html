@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1120">
+
+    <title>Para ti, Bonita</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./css/estilos.css">
+</head>
+
+<body>
+
+    <div class="stars"></div>
+    <div class="particulas" id="particulas"></div>
+
+    <main class="escenario">
+
+        <!-- escena 1: bienvenida -->
+
+        <section id="inicio" class="pantalla activa">
+
+            <p class="subtitulo">UNA PEQUEÑA SORPRESA</p>
+
+            <h1>
+                Hay cosas que<br>
+                merecen ser escritas...
+            </h1>
+
+            <p class="indicacion">
+                Y esta vez quería escribirte algo a ti.
+            </p>
+
+            <button id="comenzar" class="boton">
+                Descubrir sorpresa
+            </button>
+
+        </section>
+
+        <!-- escena 2: sobre -->
+
+        <section id="sobre" class="pantalla">
+
+            <p class="subtitulo">ALGO ESPECIAL PARA TI</p>
+
+            <div class="sobre-contenedor" id="abrirSobre">
+
+                <div class="sobre">
+
+                    <div class="papel">
+                        <span>Para ti, Bonita ♥</span>
+                    </div>
+
+                    <div class="cuerpo-sobre"></div>
+
+                    <div class="tapa"></div>
+
+                    <div class="sello">♥</div>
+
+                </div>
+
+            </div>
+
+            <p class="indicacion" id="textoSobre">
+                Hay una pequeña sorpresa esperándote...
+            </p>
+
+        </section>
+
+        <!-- escena 3: carta -->
+
+        <section id="carta" class="pantalla">
+
+            <article class="hoja">
+
+                <div class="decoracion">✦</div>
+
+                <p class="fecha">
+                    UNA CARTA PARA ALGUIEN ESPECIAL
+                </p>
+
+                <h2>Para ti, Bonita...</h2>
+
+                <div id="contenidoCarta" class="contenido-carta"></div>
+
+                <div id="firma" class="firma-oculta">
+                    <p>Con mucho cariño,</p>
+                    <p class="firma-nombre">
+                        Alguien que disfruta coincidir contigo. ♥
+                    </p>
+                </div>
+
+                <button id="continuar" class="boton boton-carta oculto">
+                    Una última cosita...
+                </button>
+
+            </article>
+
+        </section>
+
+        <!-- escena 4: final -->
+
+        <section id="final" class="pantalla">
+
+            <div class="mensaje-final">
+
+                <span class="corazon"></span>
+
+                <p class="subtitulo">Y ANTES DE QUE TE VAYAS...</p>
+
+                <h1>
+                    Espero haberte<br>
+                    sacado una sonrisa.
+                </h1>
+
+                <p>
+                    Porque si hay algo que me gustaría
+                    es seguir encontrando motivos
+                    para verte sonreír.
+                </p>
+
+                <p class="firma-final">
+                    Para ti, Bonita.
+                </p>
+
+                <button id="repetir" class="boton">
+                    Volver a leer
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/carta.js"></script>
+
+</body>
+</html>
