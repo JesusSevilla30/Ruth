@@ -26,15 +26,15 @@ let cartaEscrita = false;
 const parrafos = [
     "Hola, Bonita.",
 
-    "No sabía muy bien cómo empezar esta carta, ya que nunca había escrito una, así que solo he decidido escribir lo que nace decirte.",
+    "No sabía muy bien cómo empezar esta carta, ya que nunca había escrito una, así que solo he decidido escribir lo que me nace decirte.",
 
-    "Quería hacer algo diferente, algo que nunca hayan hecho por ti, algo que pudiera sacarte una sonrisa y que, te recordara lo mucho que me gusta estar contigo.",
+    "Quería hacer algo diferente, algo que nunca hayan hecho por ti, algo que pudiera sacarte una sonrisa y que te recordara lo mucho que me gusta estar contigo.",
 
     "Me gusta conocerte, escucharte, molestarte un poquito y descubrir esas pequeñas cosas que te hacen ser tú.",
 
-    "Y aunque a veces soy mul malo expresando lo que siento, quiero que sepas que me encanta habe coincididocontigo.",
+    "Y aunque a veces soy mul malo expresando lo que siento, quiero que sepas que me encanta haber coincidido contigo.",
 
-    "No hay una razón complicada detrás de esto. Simplemente pensé e ti y quise dedicarte un ratito de mi tiempo para crear algo que fuera solamente tuyo.",
+    "No hay una razón complicada detrás de esto. Simplemente pensé en ti y quise dedicarte un ratito de mi tiempo para crear algo que fuera solamente tuyo.",
 
     "Espero que cuando termines de leer esto tengas una sonrisa en tu cara. Aunque, siendo honesto me gustaría mucho más poder verla en persona."
 ];
